@@ -1,5 +1,5 @@
 {
-  description = "Python + Pygame + VSCode + Tabby dev environment";
+  description = "oszi-remote: GW Instek oscilloscope development and regression tests";
 
   inputs = {
     nixos-config.url = "github:BerndDonner/NixOS-Config";
@@ -17,7 +17,7 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        config.allowUnfree = true; # vscode-fhs braucht unfree
+        config.allowUnfree = true; # Native VS Code
         overlays = [
           nixos-config.overlays.unstable
         ];
@@ -60,19 +60,7 @@
 
             python oszi_remote_entry.py --help
 
-            python - <<'PY'
-            from io import BytesIO
-            from scope_noise_hist.viewer import Viewer
-
-            viewer = Viewer([-1.0, 0.0, 1.0], bins=4)
-            assert viewer.mu == 0.0
-            assert viewer.sigma == 1.0
-
-            buffer = BytesIO()
-            viewer.fig.savefig(buffer, format="png")
-            assert buffer.getvalue().startswith(b"\x89PNG")
-            print("Waveform and histogram rendering OK")
-            PY
+            python -m unittest discover -s tests -v
 
             python -c "import debugpy"
             black --version

@@ -1,0 +1,3 @@
+# Preserve the original oscilloscope binary captures, even with core.autocrlf.
+tests/fixtures/gds1000b/instek_raw*.txt binary
+tests/fixtures/gds1000b/*.csv -text

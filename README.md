@@ -54,3 +54,28 @@ Nur Dateien schreiben, **ohne** Plot-Fenster:
 ```bat
 oszi-remote --port COM5 --csv messung.csv --png plot.png --no-show
 ```
+
+## Regressionstests (ohne Oszilloskop)
+
+```bash
+nix run --no-update-lock-file .#smoke-test
+```
+
+Der Smoke-Test führt die Python-Regressionstests mit dem headless
+Matplotlib-Backend `Agg` aus. Ein Serial-Port oder grafischer Desktop ist
+nicht erforderlich. Die Tests können auch einzeln in der DevShell laufen:
+
+```bash
+nix develop --no-update-lock-file -c bash -c \
+  'PYTHONPATH="$PWD/src" MPLBACKEND=Agg python -m unittest discover -s tests -v'
+```
+
+Unter `tests/fixtures/gds1000b/` liegen zwei originale GDS-1054B-Messungen
+mit jeweils 1000 Samples aus dem Vorgängerprojekt `Projekt_Normalverteilung`.
+Die zugehörigen historischen CSV-Dateien (eine Spannung pro Zeile, ohne
+Header) sind die unabhängigen numerischen Referenzen. Rohdaten und
+Referenzwerte nicht automatisch regenerieren.
+
+Die Tests prüfen unter anderem fragmentierte serielle Transfers, signed
+16-bit Big Endian, zwei unterschiedliche Vertical Scales, die statistische
+Auswertung und den vollständigen CSV-/PNG-Export mit simuliertem Serial-Port.
