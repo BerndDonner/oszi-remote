@@ -19,13 +19,6 @@
 
       pythonDev = nixos-config.lib.mkPythonDevShell;
 
-      python = pkgs.python3.withPackages (ps: [
-        ps.pyserial
-        ps.matplotlib
-        ps.debugpy
-        ps.black
-        ps.isort
-      ]);
 
     in
     {
@@ -35,7 +28,9 @@
         checkInputs = [ "nixos-config" ];
         flakeLockPath = ./flake.lock;
         symbol = "🐍";               # Symbol bleibt gleich
-        pythonVersion = python;
+        pythonVersion = pkgs.python3;
+        pythonPackages = ps: [ ps.pyserial ps.matplotlib ps.debugpy ];
+        pythonTools = ps: [ ps.black ps.isort ];
 
         extraPackages = with pkgs; [
           # Für Continue Plugin / VSCode
